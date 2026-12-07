@@ -181,7 +181,7 @@ p.sizes.forEach((s: string) => {
         <table class="spec"><tbody>
           <tr><th scope="row">구성</th><td>{p.type}</td></tr>
           <tr><th scope="row">사이즈</th><td>{p.sizeText}</td></tr>
-          {p.material && <tr><th scope="row">소재</th><td>{p.material}</td></tr>}
+          {p.material && <tr><th scope="row">소재</th><td>{p.material}{p.fabric?.feature && <span class="spec-note">{p.fabric.feature}</span>}</td></tr>}
           {p.function && <tr><th scope="row">기능</th><td>{p.function}</td></tr>}
           {p.care && <tr><th scope="row">세탁</th><td>{p.care}</td></tr>}
           <tr><th scope="row">맞춤</th><td>{p.embroidery.length ? `로고 자수 · 이름 자수 (${p.embroidery.join(', ')}) · ` : ''}색상 변경 상담</td></tr>
