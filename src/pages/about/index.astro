@@ -4,8 +4,7 @@ import Garment from '../../components/Garment.astro';
 import { data, siteImage } from '../../lib/data.mjs';
 import { u } from '../../lib/url.mjs';
 import Phone from '../../components/Phone.astro';
-const { site, references, fabrics, categories } = data();
-const catOf = Object.fromEntries(categories.map((c) => [c.id, c]));
+const { site, references } = data();
 const process = ['재단', '봉제', '자수', '검수'].map((t, i) => [t, siteImage(`about/process-${i + 1}`)]);
 // 인증서 사진: public/images/about/cert-1~3 (사업자번호 · QR은 가린 사본)
 const certs = [['여성기업 확인', '유효기간 2025.11 ~ 2028.11'], ['직접생산확인 (유니폼)', '2026.11 확인'], ['조달청 나라장터 경쟁입찰참가자격', '2019.11 등록 · 2026.11 갱신']].map(([t, d], i) => [t, d, siteImage(`about/cert-${i + 1}`)]);
@@ -16,13 +15,14 @@ const strengths = [
   ['공공 조달 협력', '여성기업 인증과 조달청 나라장터 경쟁입찰참가 자격을 갖춰, 국공립 병원과 공공기관의 기준에 맞춰 납품합니다.'],
   ['철저한 사후 관리', '추가 보완 요청에 빠르고 체계적으로 대응하고, 현장 실무자와 의료진의 피드백을 다음 제작에 반영합니다.']
 ];
-// 회사소개서(2026.11 받은 회사연혁 PDF) '연혁' 그대로
+// 회사소개서(2026.11 받은 회사연혁 PDF) '연혁'. 날짜는 확인서·등록증 원본이 있으면 그 날짜를 따른다.
+// 나라장터: 경쟁입찰참가자격등록증 등록일자 2019/11/27 (회사연혁 PDF에는 2019.11.14로 적혀 있었음)
 const history = [
   ['2015.07.20', '신세계유니폼 설립'],
   ['2017.09.21', '모범납세자 및 성실사업자 선정 (투명한 경영과 성실한 납세 의무 이행)'],
   ['2019.11.14', '중소벤처기업부 직접생산확인증명서 획득 (의류 제조 부문)'],
   ['2019.11.14', '여성기업 확인서 취득'],
-  ['2019.11.14', '조달청 나라장터(G2B) 경쟁입찰참가 자격 등록'],
+  ['2019.11.27', '조달청 나라장터(G2B) 경쟁입찰참가 자격 등록'],
   ['2021.04.29', '국공립 의료기관 및 주요 공공 · 보건기관 대상 직접 제조 · 납품 계약 체결']
 ];
 // 회사소개서 '기업개요'
@@ -60,19 +60,6 @@ const overview = [
       <div><h2>직접 제조 공정</h2><p class="muted split-desc">외주 없이 자체 공장에서 만들고 검수합니다.</p></div>
       <ol class="process">{process.map(([t, src], i) => <li><span class="ph" style="aspect-ratio:3/2"><img src={u(src)} alt={`${t} 공정`} loading="lazy" /></span><span class="process-t"><span class="idx num">{String(i + 1).padStart(2, '0')}</span><b>{t}</b></span></li>)}</ol>
     </section>
-    {fabrics.length > 0 && (
-      <section class="split" id="fabrics">
-        <div><h2>기능성 소재</h2><p class="muted split-desc">업체 스와치북 기준 원단 정보입니다.</p></div>
-        <ul class="fabrics">{fabrics.map((f) => (
-          <li>
-            <div class="fabric-h"><b>{f.name}</b>{f.yarn && <span class="fabric-yarn">{f.yarn}</span>}</div>
-            {f.feature && <p>{f.feature}</p>}
-            <span class="muted num fabric-spec">폭 {f.width} · {f.numbers}</span>
-            {f.products.length > 0 && <span class="fabric-prod">적용 제품 {f.products.map((p) => <a href={u(`products/${catOf[p.category].id}/${p.slug}/`)}>{p.code} {p.name}</a>)}</span>}
-          </li>
-        ))}</ul>
-      </section>
-    )}
     <section class="split">
       <h2>연혁</h2>
       <ol class="history">{history.map(([d, t]) => <li><span class="num">{d}</span><span>{t}</span></li>)}</ol>

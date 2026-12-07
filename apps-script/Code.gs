@@ -28,6 +28,18 @@ function setup() {
   props.setProperty('SHEET_ID', ss.getId());
 }
 
+// 입력 제한: 홈페이지 밖에서 직접 보내는 요청도 막는다.
+const MAX_FILE_MB = 20;
+const FILE_TYPES = /\.(ai|eps|pdf|svg|png|jpe?g)$/i;
+const MAX_ITEMS = 100;
+
+// 시트에 넣는 글자: '=' '+' '-' '@'로 시작하면 수식으로 실행되지 않게 앞에 ' 를 붙이고 길이를 자른다.
+function cell(v, max) {
+  let t = String(v == null ? '' : v).slice(0, max || 2000);
+  if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+  return t;
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -38,24 +50,32 @@ function doPost(e) {
     const sheet = SpreadsheetApp.openById(props.getProperty('SHEET_ID')).getSheets()[0];
     const folder = DriveApp.getFolderById(props.getProperty('FOLDER_ID'));
 
-    const sub = q.logo ? folder.createFolder(`${q.id} ${q.org}`) : null;
+    if (q.logo && q.logo.data) {
+      const bytes = q.logo.data.length * 3 / 4;
+      if (bytes > MAX_FILE_MB * 1024 * 1024 || !FILE_TYPES.test(String(q.logo.name || ''))) q.logo = null;
+    }
+    q.items = (Array.isArray(q.items) ? q.items : []).slice(0, MAX_ITEMS);
+    q.org = cell(q.org, 100); q.name = cell(q.name, 100); q.email = cell(q.email, 200);
+
+    const sub = q.logo ? folder.createFolder(`${cell(q.id, 40)} ${q.org}`) : null;
     const save = (f, label) => {
       if (!f || !f.data) return '';
       const blob = Utilities.newBlob(Utilities.base64Decode(f.data), f.type, `${label}_${f.name}`);
+      blob.setName(`${label}_${String(f.name).replace(/[\\/:*?"<>|]/g, '_').slice(0, 100)}`);
       return sub.createFile(blob).getUrl();
     };
     const logoUrl = save(q.logo, '로고');
 
     const items = (q.items || []).map((it) => {
-      const sizes = Object.entries(it.qty).map(([s, n]) => `${s} ${n}`).join(', ');
+      const sizes = Object.entries(it.qty || {}).map(([s, n]) => `${s} ${n}`).join(', ');
       return `${it.code} ${it.name} / ${it.color} / ${sizes} (${it.total}벌) / 자수 ${it.embroidery}`;
     });
-    const totalQty = (q.items || []).reduce((a, it) => a + it.total, 0);
-    const estimate = (q.items || []).reduce((a, it) => a + (it.estimate || 0), 0);
+    const totalQty = (q.items || []).reduce((a, it) => a + (Number(it.total) || 0), 0);
+    const estimate = (q.items || []).reduce((a, it) => a + (Number(it.estimate) || 0), 0);
 
-    sheet.appendRow([new Date(), q.id, '접수', q.org, q.name, "'" + q.tel, q.email, q.due,
-      items.join('\n'), totalQty || '', estimate || '', (q.interest || []).join(', '), q.expectedQty,
-      q.message, logoUrl, '']);
+    sheet.appendRow([new Date(), cell(q.id, 40), '접수', q.org, q.name, "'" + cell(q.tel, 40), q.email, cell(q.due, 40),
+      cell(items.join('\n'), 20000), totalQty || '', estimate || '', cell((q.interest || []).join(', '), 500), cell(q.expectedQty, 40),
+      cell(q.message, 5000), logoUrl, '']);
 
     const summary = [
       `접수번호: ${q.id}`, `기관: ${q.org}`, `담당자: ${q.name}`, `연락처: ${q.tel}`, `이메일: ${q.email || '-'}`, `희망 납기: ${q.due || '-'}`, '',
