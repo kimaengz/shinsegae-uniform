@@ -11,13 +11,14 @@ import http from 'node:http';
 import { chromium } from 'playwright-core';
 import { PDFDocument } from 'pdf-lib';
 import { data } from '../src/lib/data.mjs';
+import { BASE as SITE_BASE } from '../site-address.mjs';
 
 const DIST = path.resolve('dist');
-const BASE = (process.env.BASE_PATH ?? '/shinsegae-uniform').replace(/\/$/, '');
+const BASE = SITE_BASE.replace(/\/$/, '');
 const OUT = path.join(DIST, 'catalog', 'pdf');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
-// dist를 배포 경로(/shinsegae-uniform/) 그대로 띄우는 작은 서버
+// dist를 배포 경로(site-address.mjs의 BASE) 그대로 띄우는 작은 서버
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (!p.startsWith(BASE + '/')) { res.writeHead(404).end(); return; }

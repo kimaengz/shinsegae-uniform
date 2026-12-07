@@ -199,7 +199,15 @@ export function loadData() {
   const sizeTables = Object.fromEntries(products.map((p) => [p.code, own[p.code] ?? byCat[p.category]]).filter(([, t]) => t));
 
   const references = readCsv('references.csv').sort((a, b) => Number(a.order) - Number(b.order));
-  return { site, categories, products, sizeTables, sizeGuide, references, errors, warnings };
+
+  // 원단 정보(업체 스와치북): products 칸에 적은 제품 상세의 '소재' 칸 아래에 원단 특징이 붙는다
+  const fabrics = fs.existsSync(path.join(DATA, 'fabrics.csv')) ? readCsv('fabrics.csv').sort((a, b) => Number(a.order) - Number(b.order)).map((f) => {
+    const codes = split(f.products).map((c) => c.toUpperCase());
+    codes.filter((c) => !seen.has(c)).forEach((c) => err('fabrics.csv', f._line, `제품 코드 ${c}가 products.csv에 없습니다.`));
+    return { name: f.name, yarn: f.yarn, width: f.width, numbers: f.numbers, feature: real(f.feature), products: products.filter((p) => codes.includes(p.code)) };
+  }) : [];
+  fabrics.forEach((f) => f.products.forEach((p) => { if (p.fabric) err('fabrics.csv', 0, `${p.code}가 원단 두 곳에 들어 있습니다.`); p.fabric = { name: f.name, feature: f.feature }; }));
+  return { site, categories, products, sizeTables, sizeGuide, references, fabrics, errors, warnings };
 }
 
 let cache;

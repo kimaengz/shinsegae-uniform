@@ -4,6 +4,7 @@
 
 - 담당자용 수정 방법: [docs/제품-수정-안내.md](docs/제품-수정-안내.md)
 - 견적 접수(구글 시트·메일) 연결: [docs/견적접수-설치.md](docs/견적접수-설치.md)
+- 자체 도메인 연결: [docs/도메인-연결.md](docs/도메인-연결.md)
 
 ## 구조
 
@@ -23,6 +24,6 @@ npm install
 npm run dev
 ```
 
-`npm run build`는 데이터 검사를 먼저 하고, 오류가 있으면 빌드를 멈춥니다. 자체 도메인으로 옮길 때는 `astro.config.mjs`의 `SITE`와 `BASE`를 바꿉니다.
+`npm run build`는 데이터 검사를 먼저 하고, 오류가 있으면 빌드를 멈춥니다. 자체 도메인으로 옮길 때는 `site-address.mjs`의 `DOMAIN` 한 줄만 바꿉니다.
 
 서체는 [Pretendard](https://github.com/orioncactus/pretendard) (SIL Open Font License 1.1)를 `public/fonts/pretendard/`에 두고 씁니다.

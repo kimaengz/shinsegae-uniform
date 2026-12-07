@@ -182,6 +182,16 @@ a.su-btn { text-decoration: none; }
 .visit div:first-child { padding-top: 0; }
 .visit dt { font-weight: 600; }
 .visit dd { margin: 0; }
+.fabrics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.fabrics li { display: flex; flex-direction: column; gap: 6px; padding-left: 16px; border-left: 2px solid var(--brand); }
+.fabric-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.fabric-h b { font-size: 18px; line-height: 26px; letter-spacing: -.02em; }
+.fabric-yarn { font-size: 12px; font-weight: 600; color: var(--brand-text); }
+.fabrics p { font-size: 15px; line-height: 24px; margin: 0; }
+.fabric-spec { font-size: 13px; }
+.fabric-prod { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; font-weight: 600; }
+.fabric-prod a { font-weight: 400; color: var(--brand-text); }
+.spec-note { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-muted); }
 .split .history { border-top: 0; }
 .split .history li:first-child { padding-top: 0; }
 .history { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -371,6 +381,7 @@ dialog.modal::backdrop { background: rgba(26, 23, 23, .45); }
   .about-secs { gap: 48px; }
   .split { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 24px; }
   .split h2 { font-size: 22px; line-height: 32px; }
+  .fabrics { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .process { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
   .clients { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
