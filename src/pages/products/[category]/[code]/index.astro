@@ -195,8 +195,8 @@ p.sizes.forEach((s: string) => {
 
     {myYarns.length > 0 && (
       <section class="sec yarn-sec">
-        <div class="sec-h"><h2>{p.code === 'A01' ? '소재 정보' : '소재 이야기'}</h2><a class="link-more" href={u('materials/')}>소재 전체 보기</a></div>
-        {myYarns.map((y: any) => p.code === 'A01' ? <FabricDetail y={y} /> : <YarnStory y={y} />)}
+        <div class="sec-h"><h2>{['A01','D04'].includes(p.code) ? '소재 정보' : '소재 이야기'}</h2><a class="link-more" href={u('materials/')}>소재 전체 보기</a></div>
+        {myYarns.map((y: any) => ['A01','D04'].includes(p.code) ? <FabricDetail y={y} /> : <YarnStory y={y} />)}
       </section>
     )}
 
