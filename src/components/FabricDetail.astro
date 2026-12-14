@@ -1,0 +1,32 @@
+---
+// 제품 상세 하단 소재 정보 (테스트: A01). 원사 소개 + 기능 3가지 + 원단 컷 + 실제 스와치
+import { u } from '../lib/url.mjs';
+interface Props { y: any }
+const { y } = Astro.props;
+const f = y.fabricInfo;
+---
+<div class="fd">
+  <div class="fd-top">
+    <div class="fd-tag">{y.image && <img src={u(y.image)} alt={`${y.name} 행택`} loading="lazy" />}</div>
+    <div class="fd-intro">
+      <p class="fd-eyebrow">{y.maker} · {y.kr} 원사</p>
+      <h3 class="fd-h">{y.name}{y.headline && <span>{y.headline}</span>}</h3>
+      <p class="fd-desc">{y.desc}</p>
+      {y.features.length > 0 && (
+        <ul class="fd-feats">
+          {y.features.map((x: any, i: number) => <li><b>{String(i + 1).padStart(2, '0')}</b><strong>{x.title}</strong>{x.desc && <span>{x.desc}</span>}</li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+  <div class="fd-row">
+    {y.cuts.map((c: any) => <figure class="fd-cut"><img src={u(c.src)} alt={c.caption} loading="lazy" width="1280" height="960" /><figcaption>{c.caption}</figcaption></figure>)}
+    {y.swatch && f && (
+      <figure class="fd-swatch">
+        <img src={u(y.swatch)} alt={`${f.name} 원단 스와치`} loading="lazy" width="800" height="800" />
+        <figcaption><strong>{f.name}</strong><span>폭 {f.width} · 품번 {f.numbers.replace('~', ' ~ ')}</span></figcaption>
+      </figure>
+    )}
+  </div>
+  <p class="fd-note">원단 사진 2컷은 소재 특성을 보여 주기 위한 연출 이미지이며, 스와치는 실제 공급 원단입니다. 원사 설명 출처: {y.maker} 공식 제품 페이지{y.source && <> (<a href={y.source} target="_blank" rel="noopener noreferrer">{y.source.replace(/^https?:\/\//, '')}</a>)</>}</p>
+</div>

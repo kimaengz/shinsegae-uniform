@@ -13,7 +13,7 @@ const { yarns } = data();
   <div class="wrap about-secs">
     {yarns.length > 0 && (
       <section class="yarn-page" id="yarns">
-        <div class="sec-h"><h2>기능성 원사</h2><p class="muted">설명과 이미지는 원사 개발사 공식 자료 기준입니다.</p></div>
+        <div class="sec-h"><h2>기능성 원사</h2><p class="muted">설명은 원사 개발사 공식 자료 기준입니다.</p></div>
         <div class="ystories">{yarns.map((y) => <YarnStory y={y} />)}</div>
       </section>
     )}

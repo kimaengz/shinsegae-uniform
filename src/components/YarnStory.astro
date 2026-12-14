@@ -16,7 +16,8 @@ const H = level;
   </div>
   {y.cuts.length > 0 && (
     <div class={`ystory-cuts n${y.cuts.length}`}>
-      {y.cuts.map((c: any) => <figure><img src={u(c.src)} alt={c.caption} loading="lazy" width="960" height="720" /><figcaption>{c.caption}</figcaption></figure>)}
+      {y.cuts.map((c: any) => <figure><img src={u(c.src)} alt={c.caption} loading="lazy" width="1280" height="960" /><figcaption>{c.caption}</figcaption></figure>)}
+      <p class="ystory-note">원단 사진은 소재 특성을 보여 주기 위한 연출 이미지입니다.</p>
     </div>
   )}
 </article>

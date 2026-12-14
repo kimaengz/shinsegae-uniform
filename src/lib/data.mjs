@@ -212,6 +212,9 @@ export function loadData() {
     if (y.fabric && !fabrics.some((f) => f.name === y.fabric)) err('yarns.csv', y._line, `원단 ${y.fabric}이 fabrics.csv에 없습니다.`);
     return { name: y.name, kr: y.kr, maker: y.maker, label: y.label, desc: y.desc, fabric: y.fabric, image: y.image, source: y.source,
       cuts: split(y.cuts).map((c) => { const [file, ...cap] = c.split(':'); return { src: `images/materials/${file}.webp`, caption: cap.join(':') }; }),
+      headline: y.headline || '', swatch: y.swatch || '',
+      features: split(y.features).map((f) => { const [title, ...d] = f.split(':'); return { title, desc: d.join(':') }; }),
+      fabricInfo: fabrics.find((f) => f.name === y.fabric) || null,
       products: (fabrics.find((f) => f.name === y.fabric)?.products || []).map((p) => p.code) };
   }) : [];
   return { site, categories, products, sizeTables, sizeGuide, references, fabrics, yarns, errors, warnings };

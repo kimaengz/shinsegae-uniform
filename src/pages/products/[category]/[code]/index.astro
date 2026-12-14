@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../../layouts/Layout.astro';
 import YarnStory from '../../../../components/YarnStory.astro';
+import FabricDetail from '../../../../components/FabricDetail.astro';
 import ProductCard from '../../../../components/ProductCard.astro';
 import Garment from '../../../../components/Garment.astro';
 import { data, imageSize } from '../../../../lib/data.mjs';
@@ -194,8 +195,8 @@ p.sizes.forEach((s: string) => {
 
     {myYarns.length > 0 && (
       <section class="sec yarn-sec">
-        <div class="sec-h"><h2>소재 이야기</h2><a class="link-more" href={u('materials/')}>소재 전체 보기</a></div>
-        {myYarns.map((y: any) => <YarnStory y={y} />)}
+        <div class="sec-h"><h2>{p.code === 'A01' ? '소재 정보' : '소재 이야기'}</h2><a class="link-more" href={u('materials/')}>소재 전체 보기</a></div>
+        {myYarns.map((y: any) => p.code === 'A01' ? <FabricDetail y={y} /> : <YarnStory y={y} />)}
       </section>
     )}
 
