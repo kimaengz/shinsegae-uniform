@@ -1,5 +1,5 @@
-name,kr,maker,label,desc,fabric,order,image
-AEROSILVER,에어로실버,효성티앤씨,Long Lasting Freshness,"원사 안에 은이온(Ag+)을 더한 기능성 폴리에스터입니다. 은이온이 세균 증식 억제를 돕고, 클로버형 단면이 땀을 빠르게 흡수하고 말리도록 돕습니다.",T/R 항균 스판,1,images/materials/aerosilver.webp
-ASKIN,아스킨,효성티앤씨,Softer & Cool,"특수 단면과 미네랄을 활용한 냉감 폴리에스터 원사입니다. 피부에 닿는 시원한 감촉을 중심으로, 수분 관리와 자외선 차단 특성을 함께 갖췄습니다.",냉감 스판,2,images/materials/askin.webp
-COOLEVER,쿨에버,휴비스,Ultimate comfort for your body,"십자형 원사 단면이 땀과 수분을 흡수해 공기 중으로 내보내도록 설계된 흡한속건 원사입니다.",,3,images/materials/coolever.webp
-MOKA,모카,휴비스,Cotton handle with softness & airy volume,"여러 원사를 조합해 꼬아 가공한 복합사입니다. 미세한 고리 구조가 면처럼 부드러운 촉감과 자연스러운 볼륨감을 만듭니다.",,4,images/materials/moka.webp
+name,kr,maker,label,desc,fabric,order,image,source
+AEROSILVER,에어로실버,효성티앤씨,Long Lasting Freshness,"원사 안에 은이온(Ag+)을 더한 기능성 폴리에스터입니다. 은이온이 세균 증식 억제를 돕고, 클로버형 단면이 땀을 빠르게 흡수하고 말리도록 돕습니다.",T/R 항균 스판,1,images/materials/aerosilver.webp,https://www.hyosungtextile.com/kr/product/creora/46981?category=creora
+ASKIN,아스킨,효성티앤씨,Softer & Cool,"특수 단면과 미네랄을 활용한 냉감 폴리에스터 원사입니다. 피부에 닿는 시원한 감촉을 중심으로, 수분 관리와 자외선 차단 특성을 함께 갖췄습니다.",냉감 스판,2,images/materials/askin.webp,https://www.hyosungtextile.com/kr/product/creora/42181?category=creora
+COOLEVER,쿨에버,휴비스,Ultimate comfort for your body,"십자형 원사 단면이 땀과 수분을 흡수해 공기 중으로 내보내도록 설계된 흡한속건 원사입니다.",,3,images/materials/coolever.webp,https://www.huvis.com/kor/product/ProductDetail.asp?product_seq=77&cate_seq=0400&cate2_seq=0402
+MOKA,모카,휴비스,Cotton handle with softness & airy volume,"여러 원사를 조합해 꼬아 가공한 복합사입니다. 미세한 고리 구조가 면처럼 부드러운 촉감과 자연스러운 볼륨감을 만듭니다.",,4,images/materials/moka.webp,https://www.huvis.com/kor/product/ProductDetail.asp?product_seq=516&cate_seq=0400&cate2_seq=0401

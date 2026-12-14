@@ -20,6 +20,7 @@ const { yarns } = data();
             <span class="yarn-label">“{y.label}”</span>
             <p>{y.desc}</p>
             {y.fabric && <span class="fabric-prod">사용 원단 {y.fabric}</span>}
+            {y.source && <span class="yarn-src">출처 {y.maker} 공식 제품 페이지<br /><a href={y.source} target="_blank" rel="noopener noreferrer">{y.source.replace(/^https?:\/\//, '')}</a></span>}
           </li>
         ))}</ul>
       </section>
