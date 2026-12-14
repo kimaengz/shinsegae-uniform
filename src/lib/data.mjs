@@ -210,7 +210,7 @@ export function loadData() {
   // 기능성 원사 브랜드(개발사 공식 자료 기준). fabric 칸은 fabrics.csv의 원단 이름
   const yarns = fs.existsSync(path.join(DATA, 'yarns.csv')) ? readCsv('yarns.csv').sort((a, b) => Number(a.order) - Number(b.order)).map((y) => {
     if (y.fabric && !fabrics.some((f) => f.name === y.fabric)) err('yarns.csv', y._line, `원단 ${y.fabric}이 fabrics.csv에 없습니다.`);
-    return { name: y.name, kr: y.kr, maker: y.maker, label: y.label, desc: y.desc, fabric: y.fabric };
+    return { name: y.name, kr: y.kr, maker: y.maker, label: y.label, desc: y.desc, fabric: y.fabric, image: y.image };
   }) : [];
   return { site, categories, products, sizeTables, sizeGuide, references, fabrics, yarns, errors, warnings };
 }

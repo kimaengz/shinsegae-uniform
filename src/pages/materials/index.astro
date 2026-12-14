@@ -15,6 +15,7 @@ const { yarns } = data();
         <div><h2>기능성 원사</h2><p class="muted split-desc">설명은 원사 개발사 공식 자료 기준입니다.</p></div>
         <ul class="yarns">{yarns.map((y) => (
           <li>
+            {y.image && <span class="yarn-img"><img src={u(y.image)} alt={y.name + " 원사 브랜드 라벨"} loading="lazy" /></span>}
             <div class="fabric-h"><b>{y.name}</b><span class="muted">{y.kr} · {y.maker}</span></div>
             <span class="yarn-label">“{y.label}”</span>
             <p>{y.desc}</p>

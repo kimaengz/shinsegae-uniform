@@ -185,6 +185,8 @@ a.su-btn { text-decoration: none; }
 .yarns { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
 .yarns li { display: flex; flex-direction: column; gap: 6px; padding-left: 16px; border-left: 2px solid var(--brand); }
 .yarns p { font-size: 15px; line-height: 24px; margin: 0; }
+.yarn-img { display: flex; align-items: center; justify-content: center; height: 180px; margin-bottom: 8px; background: #F7F7F5; border-radius: 4px; }
+.yarn-img img { max-width: 80%; max-height: 150px; object-fit: contain; }
 .yarn-label { font-size: 13px; color: var(--ink-muted); }
 .yarn-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .yarn-strip li { display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 2px solid var(--brand); }
