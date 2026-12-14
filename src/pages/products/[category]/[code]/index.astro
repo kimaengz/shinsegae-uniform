@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../../layouts/Layout.astro';
+import YarnStory from '../../../../components/YarnStory.astro';
 import ProductCard from '../../../../components/ProductCard.astro';
 import Garment from '../../../../components/Garment.astro';
 import { data, imageSize } from '../../../../lib/data.mjs';
@@ -12,7 +13,8 @@ export function getStaticPaths() {
 }
 interface Props { p: any }
 const { p } = Astro.props;
-const { categories, products, sizeTables, sizeGuide, site } = data();
+const { categories, products, sizeTables, sizeGuide, site, yarns } = data();
+const myYarns = yarns.filter((y: any) => y.products.includes(p.code));
 
 const embPrice: Record<'logo' | 'name', number> = site.embroideryPrice ?? { logo: 0, name: 0 };
 const cat = categories.find((c) => c.id === p.category);
@@ -189,6 +191,13 @@ p.sizes.forEach((s: string) => {
         <p class="muted img-notice">모니터 · 휴대폰의 화면 해상도와 색상 설정에 따라 제품이 왜곡되거나 색상이 다르게 보일 수 있습니다. 제품 이미지는 실제 제품과 다를 수 있습니다.</p>
       </div>
     </section>
+
+    {myYarns.length > 0 && (
+      <section class="sec yarn-sec">
+        <div class="sec-h"><h2>소재 이야기</h2><a class="link-more" href={u('materials/')}>소재 전체 보기</a></div>
+        {myYarns.map((y: any) => <YarnStory y={y} />)}
+      </section>
+    )}
 
     {related.length > 0 && (
       <section class="sec">

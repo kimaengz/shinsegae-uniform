@@ -1,0 +1,22 @@
+---
+// 기능성 원사 소개 블록: 소재 페이지와 제품 상세 하단에서 같이 쓴다
+import { u } from '../lib/url.mjs';
+interface Props { y: any; level?: 'h2' | 'h3' }
+const { y, level = 'h3' } = Astro.props;
+const H = level;
+---
+<article class="ystory">
+  <div class="ystory-text">
+    {y.image && <span class="ystory-logo"><img src={u(y.image)} alt={`${y.name} 라벨`} loading="lazy" /></span>}
+    <H class="ystory-h">{y.name}<span>{y.kr} · {y.maker}</span></H>
+    <p class="ystory-label">“{y.label}”</p>
+    <p class="ystory-desc">{y.desc}</p>
+    {y.fabric && <p class="ystory-meta">사용 원단 {y.fabric}</p>}
+    {y.source && <p class="ystory-src">출처 {y.maker} 공식 제품 페이지<br /><a href={y.source} target="_blank" rel="noopener noreferrer">{y.source.replace(/^https?:\/\//, '')}</a></p>}
+  </div>
+  {y.cuts.length > 0 && (
+    <div class={`ystory-cuts n${y.cuts.length}`}>
+      {y.cuts.map((c: any) => <figure><img src={u(c.src)} alt={c.caption} loading="lazy" width="960" height="720" /><figcaption>{c.caption}</figcaption></figure>)}
+    </div>
+  )}
+</article>

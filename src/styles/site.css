@@ -190,6 +190,28 @@ a.su-btn { text-decoration: none; }
 .yarn-src { font-size: 13px; line-height: 20px; color: var(--ink-muted); overflow-wrap: anywhere; }
 .yarn-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .yarn-label { font-size: 13px; color: var(--ink-muted); }
+.yarn-page { padding-top: 40px; border-top: 1px solid var(--line); }
+.yarn-page .sec-h { margin-bottom: 40px; }
+.ystories { display: flex; flex-direction: column; gap: 0; }
+.ystories .ystory { padding: 40px 0; border-bottom: 1px solid var(--line); }
+.ystories .ystory:first-child { padding-top: 0; }
+.ystory { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
+.ystory-text { display: flex; flex-direction: column; gap: 8px; }
+.ystory-logo { display: flex; align-items: center; height: 96px; margin-bottom: 8px; }
+.ystory-logo img { max-height: 96px; max-width: 180px; object-fit: contain; }
+.ystory-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0; font-size: 22px; line-height: 30px; letter-spacing: -.02em; }
+.ystory-h span { font-size: 13px; font-weight: 400; color: var(--ink-muted); letter-spacing: 0; }
+.ystory-label { margin: 0; font-size: 13px; color: var(--ink-muted); }
+.ystory-desc { margin: 4px 0 0; font-size: 15px; line-height: 25px; }
+.ystory-meta { margin: 0; font-size: 13px; font-weight: 600; color: var(--brand-text); }
+.ystory-src { margin: 4px 0 0; font-size: 12px; line-height: 18px; color: var(--ink-muted); overflow-wrap: anywhere; }
+.ystory-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.ystory-cuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ystory-cuts.n1 { grid-template-columns: minmax(0, 1fr); max-width: 60%; }
+.ystory-cuts figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.ystory-cuts img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: #F7F7F5; border: 1px solid var(--line); }
+.ystory-cuts figcaption { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.yarn-sec .ystory { padding-top: 8px; }
 .yarn-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .yarn-strip li { display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 2px solid var(--brand); }
 .yarn-strip b { font-size: 18px; line-height: 26px; }
@@ -364,6 +386,9 @@ dialog.modal::backdrop { background: rgba(26, 23, 23, .45); }
 @media (min-width: 761px) and (max-width: 960px) {
 }
 @media (max-width: 760px) {
+  .ystory { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .ystory-cuts.n1 { max-width: none; }
+  .ystories { gap: 40px; }
   .yarns { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .yarn-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   :root { --gutter: 16px; }
