@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { data } from '../../lib/data.mjs';
+import { u } from '../../lib/url.mjs';
+const { yarns } = data();
+---
+<Layout title="소재" active="materials" description="움직임이 많은 근무 환경을 고려한 기능성 원단. 제품에 쓰는 기능성 원사를 소개합니다.">
+  <div class="wrap">
+    <nav class="crumb su-caption" aria-label="현재 위치"><a href={u('')}>홈</a><span aria-hidden="true">/</span><span aria-current="page">소재</span></nav>
+    <div class="page-h"><h1>소재</h1><p>움직임이 많은 근무 환경을 고려한 기능성 원단입니다. 제품에 따라 신축성을 고려한 원단이나 기능성 원사를 사용하며, 소재의 구성과 특징은 각 제품의 상세페이지에서 확인할 수 있습니다.</p></div>
+  </div>
+  <div class="wrap about-secs">
+    {yarns.length > 0 && (
+      <section class="split" id="yarns">
+        <div><h2>기능성 원사</h2><p class="muted split-desc">설명은 원사 개발사 공식 자료 기준입니다.</p></div>
+        <ul class="yarns">{yarns.map((y) => (
+          <li>
+            <div class="fabric-h"><b>{y.name}</b><span class="muted">{y.kr} · {y.maker}</span></div>
+            <span class="yarn-label">“{y.label}”</span>
+            <p>{y.desc}</p>
+            {y.fabric && <span class="fabric-prod">사용 원단 {y.fabric}</span>}
+          </li>
+        ))}</ul>
+      </section>
+    )}
+  </div>
+</Layout>
