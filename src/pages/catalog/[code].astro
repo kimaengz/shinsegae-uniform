@@ -29,7 +29,7 @@ const hasPhone = /\d/.test(site.phone);
 const rowsLeft: [string, string][] = [['사이즈', p.sizeText], ['구성', p.type]].filter(([, v]) => isReal(v)) as [string, string][];
 const rowsRight: [string, string][] = [
   ['자수 위치', p.embroidery.length ? `${p.embroidery.join(' · ')} (병원 로고 · 이름)` : ''],
-  ['소재', p.material], ['기능', p.function], ['관리', p.care]
+  ['소재', p.material], ['관리', p.care]
 ].filter(([, v]) => isReal(v)) as [string, string][];
 ---
 <!doctype html>
