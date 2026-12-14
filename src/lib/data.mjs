@@ -204,10 +204,15 @@ export function loadData() {
   const fabrics = fs.existsSync(path.join(DATA, 'fabrics.csv')) ? readCsv('fabrics.csv').sort((a, b) => Number(a.order) - Number(b.order)).map((f) => {
     const codes = split(f.products).map((c) => c.toUpperCase());
     codes.filter((c) => !seen.has(c)).forEach((c) => err('fabrics.csv', f._line, `제품 코드 ${c}가 products.csv에 없습니다.`));
-    return { name: f.name, yarn: f.yarn, width: f.width, numbers: f.numbers, feature: real(f.feature), products: products.filter((p) => codes.includes(p.code)) };
+    return { name: f.name, yarn: f.yarn, width: f.width, numbers: f.numbers, feature: real(f.feature), copy: real(f.copy || ''), products: products.filter((p) => codes.includes(p.code)) };
   }) : [];
-  fabrics.forEach((f) => f.products.forEach((p) => { if (p.fabric) err('fabrics.csv', 0, `${p.code}가 원단 두 곳에 들어 있습니다.`); p.fabric = { name: f.name, feature: f.feature }; }));
-  return { site, categories, products, sizeTables, sizeGuide, references, fabrics, errors, warnings };
+  fabrics.forEach((f) => f.products.forEach((p) => { if (p.fabric) err('fabrics.csv', 0, `${p.code}가 원단 두 곳에 들어 있습니다.`); p.fabric = { name: f.name, feature: f.feature, copy: f.copy, yarn: f.yarn }; }));
+  // 기능성 원사 브랜드(개발사 공식 자료 기준). fabric 칸은 fabrics.csv의 원단 이름
+  const yarns = fs.existsSync(path.join(DATA, 'yarns.csv')) ? readCsv('yarns.csv').sort((a, b) => Number(a.order) - Number(b.order)).map((y) => {
+    if (y.fabric && !fabrics.some((f) => f.name === y.fabric)) err('yarns.csv', y._line, `원단 ${y.fabric}이 fabrics.csv에 없습니다.`);
+    return { name: y.name, kr: y.kr, maker: y.maker, label: y.label, desc: y.desc, fabric: y.fabric };
+  }) : [];
+  return { site, categories, products, sizeTables, sizeGuide, references, fabrics, yarns, errors, warnings };
 }
 
 let cache;

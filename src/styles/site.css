@@ -182,6 +182,18 @@ a.su-btn { text-decoration: none; }
 .visit div:first-child { padding-top: 0; }
 .visit dt { font-weight: 600; }
 .visit dd { margin: 0; }
+.yarns { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.yarns li { display: flex; flex-direction: column; gap: 6px; padding-left: 16px; border-left: 2px solid var(--brand); }
+.yarns p { font-size: 15px; line-height: 24px; margin: 0; }
+.yarn-label { font-size: 13px; color: var(--ink-muted); }
+.yarn-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.yarn-strip li { display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 2px solid var(--brand); }
+.yarn-strip b { font-size: 18px; line-height: 26px; }
+.yarn-strip span { font-size: 14px; }
+.fabric-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.fabric-h b { font-size: 18px; line-height: 26px; letter-spacing: -.02em; }
+.fabric-h span { font-size: 13px; }
+.fabric-prod { font-size: 13px; font-weight: 600; color: var(--brand-text); }
 .spec-note { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-muted); }
 .split .history { border-top: 0; }
 .split .history li:first-child { padding-top: 0; }
@@ -348,6 +360,8 @@ dialog.modal::backdrop { background: rgba(26, 23, 23, .45); }
 @media (min-width: 761px) and (max-width: 960px) {
 }
 @media (max-width: 760px) {
+  .yarns { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .yarn-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   :root { --gutter: 16px; }
   .sec { padding-block: 56px; }
   .sec-h { margin-bottom: var(--space-6); }
