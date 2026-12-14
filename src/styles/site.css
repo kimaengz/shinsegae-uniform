@@ -143,8 +143,8 @@ a.su-btn { text-decoration: none; }
 .hero-stats dt { font-size: 20px; line-height: 28px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); white-space: nowrap; }
 .hero-stats dd { margin: 0; font-size: 13px; line-height: 20px; color: var(--ink-muted); }
 .hero-photo { position: relative; background: var(--hero-bg); min-height: 600px; overflow: hidden; }
-/* 사진 배경이 아이보리와 같아서, 잘리지 않게 통째로 넣고 아래쪽에 붙인다 */
-.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+/* 룩북 로비 사진: 칸을 꽉 채우고, 얼굴이 안 잘리게 위쪽 기준 */
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 /* 신뢰 지표: 둥근 상자 대신 가는 선으로 나눈 한 줄 (연혁 · 표와 같은 언어) */
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
