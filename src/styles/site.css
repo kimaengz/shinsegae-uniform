@@ -63,7 +63,7 @@ main h2 { font-size: 26px; line-height: 36px; letter-spacing: -.025em; }
 .pdf-link { margin-top: 8px; gap: 8px; }
 .pdf-link::after { display: none; }
 .page-h-link { margin-top: 8px; }
-.new-page { padding-bottom: var(--space-18); }
+.premium-page { padding-bottom: var(--space-18); }
 .opt-cat { gap: 8px; }
 .opt-cat .badge { margin-top: 0; }
 .link-btn { color: var(--brand-text); padding: 0; }
@@ -512,7 +512,7 @@ a.tel { color: inherit; text-underline-offset: 3px; }
 .q-set .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .q-set .su-chip { width: 100%; }
 /* 프리미엄 묶음에서는 PREMIUM 배지가 모두 같아 생략 */
-.cards-new .badge { display: none; }
+.cards-premium .badge { display: none; }
 
 .q-sending { text-align: center; }
 

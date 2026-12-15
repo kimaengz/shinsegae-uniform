@@ -42,7 +42,7 @@ const hasPhone = /\d/.test(site.phone);
       <p>{lead}</p>
     </div>
     {photo && <span class="cover-img"><img src={u(photo)} alt="" /></span>}
-    {list.length > 0 && <ul class="cover-list">{list.map((p) => <li><span class="num">{p.code}</span><span>{p.name}{p.isNew && <b class="new"> PREMIUM</b>}</span></li>)}</ul>}
+    {list.length > 0 && <ul class="cover-list">{list.map((p) => <li><span class="num">{p.code}</span><span>{p.name}{p.isNew && <b class="premium"> PREMIUM</b>}</span></li>)}</ul>}
     <footer class="sheet-ft">
       <div>
         <b>{site.companyName}</b> · 대표 {site.ceo}{site.businessNumber && ` · 사업자등록번호 ${site.businessNumber}`}<br />

@@ -147,7 +147,7 @@ export function loadData() {
     let ownThumb = findImage(code, 'thumb');
     const raw = Object.fromEntries(colors.map((c) => [c.slug, colorImages(path.join(code, c.slug))]));
     // 사진이 없는 색상은 사진이 생길 때까지 숨긴다 (products.csv에는 남겨 둠 → 사진 폴더가 생기면 자동으로 보임)
-    // 단, 사진이 있는 색이 하나도 없는 제품(신제품 등)은 그대로 둔다
+    // 단, 사진이 있는 색이 하나도 없는 제품(프리미엄 등)은 그대로 둔다
     const hidden = colors.some((c) => raw[c.slug].length) ? colors.filter((c) => !raw[c.slug].length) : [];
     if (hidden.length) {
       warn(`${code}: 사진 없는 색상 숨김(${hidden.map((c) => c.name).join(', ')})`);

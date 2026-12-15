@@ -32,7 +32,7 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}${BASE}`;
 
 const { products, categories } = data();
-// 카탈로그 순서: 신제품을 표지 바로 뒤에 (사이트 제품 목록과 같게)
+// 카탈로그 순서: 프리미엄 제품을 표지 바로 뒤에 (사이트 제품 목록과 같게)
 const newFirst = (list) => [...list.filter((p) => p.isNew), ...list.filter((p) => !p.isNew)];
 fs.mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });
