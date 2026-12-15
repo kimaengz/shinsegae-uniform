@@ -10,12 +10,16 @@ import Logo from '../components/Logo.astro';
 
 interface Props { title: string; description?: string; active?: string; bbar?: 'default' | 'none' | 'custom'; og?: string }
 // og: 링크 미리보기 사진 이름 (src/pages/og/[key].astro, 기본은 공통 사진)
-const { og = 'site', title, description = '병원·기관 단체 메디컬 유니폼. 스크럽, 간호복, 의사 가운, 환자복을 직접 제조하고 로고 자수까지 맞춰 납품합니다.', active = '', bbar = 'default' } = Astro.props;
+const { og = 'site', title, description = '메디컬 유니폼 전문 제조기업 신세계유니폼. 스크럽, 간호사 근무복, 의사 가운, 오피스 유니폼 및 맞춤 제작 서비스를 제공합니다.', active = '', bbar = 'default' } = Astro.props;
 const { site, categories } = data();
 const tel = /\d/.test(site.phone) ? site.phone.replace(/[^\d+]/g, '') : '';
-const fullTitle = title === '홈' ? `${site.companyName} | 병원 단체 메디컬 유니폼` : `${title} | ${site.companyName}`;
+const isHome = title === '홈';
+const fullTitle = isHome ? `${site.companyName} | 메디컬 유니폼 전문 기업` : `${title} | ${site.companyName}`;
+// 링크 공유(카카오톡 등) 미리보기: 홈은 검색용 문구와 따로 쓴다
+const ogTitle = isHome ? `${site.companyName} SHINSEGAE UNIFORM` : fullTitle;
+const ogDescription = isHome ? '의료현장의 전문성과 품격을 담은 메디컬 유니폼. 기획부터 디자인, 제작까지.' : description;
 // 메뉴 순서: 제품 중심 (견적문의는 맨 끝에 따로)
-const nav = [['new', '신제품'], ['products', '제품'], ['materials', '소재'], ['about', '회사소개']];
+const nav = [['new', '프리미엄'], ['products', '제품'], ['materials', '소재'], ['about', '회사소개']];
 ---
 <!doctype html>
 <html lang="ko">
@@ -24,8 +28,8 @@ const nav = [['new', '신제품'], ['products', '제품'], ['materials', '소재
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <meta property="og:title" content={fullTitle} />
-  <meta property="og:description" content={description} />
+  <meta property="og:title" content={ogTitle} />
+  <meta property="og:description" content={ogDescription} />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:image" content={new URL(u(`og/${og}.jpg`), Astro.site)} />
@@ -89,9 +93,10 @@ const nav = [['new', '신제품'], ['products', '제품'], ['materials', '소재
         {site.address && <span>{site.address}</span>}
       </div>
       <div>
-        <b>견적 상담</b>
+        <b>고객센터</b>
         <span>T <Phone /></span>
         {site.email && <span>E <a href={`mailto:${site.email}`}>{site.email}</a></span>}
+        {site.privacyOfficer && <span>개인정보 보호책임자 {site.privacyOfficer}</span>}
         <a href={u('catalog/pdf/all.pdf')} download="신세계유니폼_제품카탈로그.pdf">제품 카탈로그 PDF</a>
       </div>
       <div>

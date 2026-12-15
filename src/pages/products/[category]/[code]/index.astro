@@ -7,6 +7,7 @@ import Garment from '../../../../components/Garment.astro';
 import { data, imageSize } from '../../../../lib/data.mjs';
 import { u, won } from '../../../../lib/url.mjs';
 import { pdfPath } from '../../../../lib/catalog.mjs';
+import premiumData from '../../../../../data/premium.json';
 
 export function getStaticPaths() {
   const { products } = data();
@@ -28,6 +29,8 @@ const guide = ownCharts.length ? ownCharts : sizeGuide;
 const tiers = [['10~49벌', p.prices[0]], ['50~99벌', p.prices[1]], ['100벌 이상', p.prices[2]]];
 const sizeTable = sizeTables[p.code];
 // 상세 이미지: 크기를 미리 알려 줘서 불러오는 동안 화면이 밀리지 않게. 없으면 기본 사진 한 장
+// 프리미엄 3종: 특징 문구와 디테일 사진 (data/premium.json)
+const premium = (premiumData as Record<string, any>)[p.code];
 const detailImgs = p.details.map((src: string) => ({ src, w: 720, ...imageSize(src) }));
 const sizeParts = sizeTable ? Object.entries(sizeTable as Record<string, any[]>) : null;
 // 자수 종류: [종류, 제목, 안내, 처음에 켜 둘지]
@@ -179,6 +182,14 @@ p.sizes.forEach((s: string) => {
       <div class="stack">
         {detailImgs.map((d, i) => <img src={u(d.src)} alt={p.details.length ? `${p.name} 상세 이미지 ${i + 1}` : ''} loading="lazy" width={d.w} height={d.h} />)}
       </div>
+      {premium && (
+        <div class="prem" aria-labelledby="prem-title">
+          <h2 class="prem-title" id="prem-title">{premium.title}</h2>
+          <ul class="prem-points">{premium.points.map((t: string) => <li>{t}</li>)}</ul>
+          <div class="prem-photos">{premium.photos.map(([f, cap]: string[]) => <figure><img src={u(`images/products/${p.code}/${f}.webp`)} alt={`${p.name} ${cap}`} loading="lazy" /><figcaption>{cap}</figcaption></figure>)}</div>
+          <dl class="prem-features">{premium.features.map(([t, d]: string[]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        </div>
+      )}
       <div class="detail-spec">
         <h2>제품 정보</h2>
         <table class="spec"><tbody>
