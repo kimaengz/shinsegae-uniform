@@ -570,3 +570,7 @@ a.tel { color: inherit; text-underline-offset: 3px; }
   .prem-points li { font-size: 16px; }
   .prem-features div { grid-template-columns: 1fr; }
 }
+
+/* 가격 옆 보조 표기 (예: 상·하의 각 17,000원) */
+.su-card-note { display: block; font-size: 12px; color: var(--ink-muted); }
+.su-price-note { font-size: 13px; font-weight: 400; color: var(--ink-muted); }

@@ -114,7 +114,7 @@ p.sizes.forEach((s: string) => {
           {p.isPublic && !p.tiered ? (
             <div class="su-tiers">
               <table><caption class="su-sr">참고 단가</caption><tbody>
-                <tr><th scope="row">1벌 단가</th><td>{won(p.prices[0])}</td></tr>
+                <tr><th scope="row">1벌 단가</th><td>{won(p.prices[0])}{p.priceNote && <span class="su-price-note"> ({p.priceNote})</span>}</td></tr>
               </tbody></table>
               <p class="su-hint">자수를 넣으면 예상 금액에 자수 추가금이 더해집니다. 부가세 별도이며, 확정 단가는 수량 · 옵션에 맞춰 견적서로 안내합니다.</p>
             </div>

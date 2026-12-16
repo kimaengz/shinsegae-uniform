@@ -178,7 +178,7 @@ export function loadData() {
 
     return {
       code, slug: code.toLowerCase(), category: r.category, name: r.name, type: r.type, summary: real(r.summary),
-      colors, sizes, sizeText, prices, tiered, isPublic: isPublic && site.showPrices !== false, embroidery,
+      colors, sizes, sizeText, prices, tiered, isPublic: isPublic && site.showPrices !== false, embroidery, priceNote: r.price_note ?? '',
       isNew: r.is_new.toUpperCase() === 'Y', badge: (r.badge ?? '') || (r.is_new.toUpperCase() === 'Y' ? 'PREMIUM' : ''), material: real(r.material), function: real(r.function), care: real(r.care),
       order: Number(r.order) || 999, thumb, gallery, cardImages,
       // 상세 정보: detail-N 이미지가 있으면 그것, 없으면 기본 색 사진을 썸네일 순서대로
