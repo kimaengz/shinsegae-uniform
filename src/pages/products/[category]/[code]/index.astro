@@ -35,7 +35,7 @@ const detailImgs = p.details.map((src: string) => ({ src, w: 720, ...imageSize(s
 const sizeParts = sizeTable ? Object.entries(sizeTable as Record<string, any[]>) : null;
 // 자수 종류: [종류, 제목, 안내, 처음에 켜 둘지]
 const embKinds: ['logo' | 'name', string, string, boolean][] = [
-  ['logo', '병원 로고 자수', '로고 파일은 견적함에서 한 번만 첨부합니다.', true],
+  ['logo', '병원 로고 자수', '로고 파일은 상담할 때 받습니다.', true],
   ['name', '이름 자수', '이름 목록은 상담 때 받습니다.', false]
 ];
 const client = {
