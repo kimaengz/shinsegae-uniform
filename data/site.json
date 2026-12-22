@@ -14,7 +14,7 @@
     "logo": 5000,
     "name": 3000
   },
-  "quoteEndpoint": "https://script.google.com/macros/s/AKfycbyHmFBdrGM6n1w-XSp213E5-l6DSlx2RqdmBk-b6gEk6Xb9Bl_znYZxdPZ4cT3x5FV-pw/exec",
+  "quoteEndpoint": "https://script.google.com/macros/s/AKfycbyEADZvHdrhqZQryu00SnyWfVivKZYw5x0W4vjD4iMINkCmhqqfEzX8ZD7TWUybUX5v/exec",
   "quoteMail": "",
   "replyDays": "[영업일 기준 1일]"
 }
